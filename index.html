@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Friday Sales Prediction</title>
+<link rel="stylesheet" href="style.css">
+<script src="models.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><strong><span class="icon">%</span> Black Friday</strong><a href="https://github.com/Techyynihal/Black-Friday-Sales-Prediction">View on GitHub ↗</a></header>
+<main>
+<div class="tag">XGBOOST &nbsp; / &nbsp; RETAIL ANALYTICS</div>
+<h1>Sales prediction</h1>
+<p>Explore how customer spending and product history affect a purchase estimate.</p>
+<div class="grid">
+<form id="form">
+<div class="line"><h2>Sales scenario</h2><button type="button" id="defaults">Reset inputs</button></div>
+<div class="fields">
+<label>Primary category<select id="category"></select></label>
+<label>Product<select id="item"></select></label>
+</div>
+<p id="history"></p>
+<div class="fields">
+<label>Past customer purchases<input type="number" id="orders" value="25" min="0" max="10000" required></label>
+<label>Average past spend<input type="number" id="spend" value="10000" min="1" max="24000" step="any" required></label>
+</div>
+<div class="presets"><button type="button" id="newUser">New customer</button><button type="button" id="repeat">Returning customer</button></div>
+<label>Expected transactions<input type="number" id="volume" min="1" max="1000000" required value="100"></label>
+<p class="hint">Use a group of similar purchases for this scenario.</p>
+<button class="primary">Predict sales &nbsp; →</button>
+</form>
+<aside>
+<section class="result" aria-live="polite">
+<svg viewBox="0 0 110 100" aria-hidden="true"><g transform="rotate(18 55 50)" stroke="#171918" stroke-width="3"><path fill="#a0a69d" d="M20 29L37 11H74L93 29V89H20Z"/><path fill="#d5fc63" d="M12 25L30 7H67L85 25V85H12Z"/><circle cx="49" cy="19" r="5" fill="#191a1e"/><path d="M34 67L63 36" stroke-width="5"/><g fill="none" stroke-width="4"><circle cx="35" cy="41" r="7"/><circle cx="62" cy="63" r="7"/></g></g></svg>
+<div class="tag">ESTIMATED SALES</div>
+<output id="sales"></output>
+<p id="summary"></p>
+<div class="line"><span>Per purchase</span><b id="price"></b></div>
+<div class="line"><span>Transactions</span><b id="units"></b></div>
+</section>
+<section class="compare">
+<h2>Spend per transaction</h2>
+<div id="bars"></div>
+</section>
+</aside>
+</div>
+<section class="stats"><h2>Model evaluation</h2><div><b id="rows"></b>Test purchases</div><div><b id="mae"></b>Mean absolute error</div><div><b id="r2"></b>R² score</div></section>
+<footer>All amounts use the dataset’s purchase units. The model estimates transaction value. You supply the sales volume.</footer>
+</main></body></html>
