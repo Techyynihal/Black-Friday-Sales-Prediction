@@ -1,0 +1,3 @@
+category,category_count,customer_count,customer_mean,product_count,product_mean,transactions
+1,3,25,10000,594,17280.40404040404,100
+5,1,0,,0,,20
